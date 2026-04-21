@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-platform-svc
+  namespace: cloud-platform
+  labels:
+    app: cloud-platform-app
+spec:
+  selector:
+    app: cloud-platform-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+  type: ClusterIP

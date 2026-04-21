@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-platform-app
+  namespace: cloud-platform
+  labels:
+    app: cloud-platform-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-platform-app
+  template:
+    metadata:
+      labels:
+        app: cloud-platform-app
+    spec:
+      containers:
+        - name: app
+          image: node:20-alpine
+          command: ["node", "-e", "require('http').createServer((req,res)=>{res.writeHead(200);res.end(req.url==='/health'?JSON.stringify({healthy:true}):JSON.stringify({status:'ok',message:'Cloud Platform Starter',version:'1.1.0'}))}).listen(3000,()=>console.log('Running on 3000'))"]
+          ports:
+            - containerPort: 3000
+          env:
+            - name: PORT
+              value: "3000"
+          resources:
+            requests:
+              cpu: "256m"
+              memory: "512Mi"
+            limits:
+              cpu: "512m"
+              memory: "1Gi"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
