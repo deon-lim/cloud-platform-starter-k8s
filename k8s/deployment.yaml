@@ -17,8 +17,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: node:20-alpine
-          command: ["node", "-e", "require('http').createServer((req,res)=>{res.writeHead(200);res.end(req.url==='/health'?JSON.stringify({healthy:true}):JSON.stringify({status:'ok',message:'Cloud Platform Starter',version:'1.1.0'}))}).listen(3000,()=>console.log('Running on 3000'))"]
+          image: 571573791896.dkr.ecr.ap-southeast-1.amazonaws.com/cloud-platform-starter:latest
           ports:
             - containerPort: 3000
           env:
